@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dhilaksha Natarajan - Digital Marketer Portfolio </title>
+    <script src= " https://cdn.tailwindcss.com "></script>
+    <link href= " https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap " rel= " Stylesheet " >
+    <style>
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+
+
+        @keyframes animate-gradient {
+            to { background-position: 200% center; }
+        }
+        
+        .animate-gradient {
+            animation: animate-gradient 3s linear infinite;
+        }
+        
+
+        
+        .animated-gradient {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            33% { transform: translateY(-30px) translateX(20px); }
+            66% { transform: translateY(-15px) translateX(-20px); }
+        }
+        
+        .float-slow {
+            animation: float-slow 8s ease-in-out infinite;
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -100%; }
+            100% { background-position: 100%; }
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea 0%, #f093fb 50%, #667eea 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        @keyframes rotate-words {
+            0%, 25% { opacity: 1; transform: translateY(0); }
+            30%, 100% { opacity: 0; transform: translateY(-20px); }
+        }
+        
+        .word-rotate span {
+            animation: rotate-words 8s infinite;
+        }
+        
+        .word-rotate span:nth-child(2) { animation-delay: 2s; }
+        .word-rotate span:nth-child(3) { animation-delay: 4s; }
+        .word-rotate span:nth-child(4) { animation-delay: 6s; }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        
+        .morph-animation {
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .card-3d {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-15px) rotateX(5deg) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+        
+        .skill-card:hover {
+            transform: scale(1.1) rotate(5deg);
+            color: white;
+        }
+        
+        .skill-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse-ring 2s infinite;
+        }
+        
+        .stat-counter {
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-counter:hover {
+            transform: scale(1.15) rotate(-5deg);
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+        
+        .hover-wiggle:hover {
+            animation: wiggle 0.5s ease-in-out;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #667eea;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(118, 75, 162, 0.8); }
+        }
+        
+        .glow-effect {
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        .certificate-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .certificate-card:hover::before {
+            left: 100%;
+        }
+        
+
+
+
+        .certificate-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .bounce-in {
+            animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-up {
+            animation: slide-up 0.8s ease-out forwards;
+        }
+        
+        @keyframes scale-in {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .scale-in {
+            animation: scale-in 0.6s ease-out forwards;
+        }
+        
+        @keyframes rotate-3d {
+            0% {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+            100% {
+                transform: perspective(1000px) rotateY(360deg);
+            }
+        }
+        
+        .rotate-3d:hover {
+            animation: rotate-3d 1s ease-in-out;
+        }
+        
+        @keyframes text-pop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .text-pop {
+            animation: text-pop 2s ease-in-out infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .gradient-shift {
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+        }
+        
+        /* Certificate Modal Styles */
+        @keyframes modal-open {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes modal-close {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+        
+        @keyframes certificate-image-reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .modal-open {
+            animation: modal-open 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .modal-close {
+            animation: modal-close 0.3s ease-in;
+        }
+        
+        .certificate-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        
+        .modal-content {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            z-index: -1;
+            border-radius: 28px;
+        }
+        
+        .modal-title {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        .modal-issuer {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        .modal-description {
+            position: relative;
+            padding-left: 1rem;
+        }
+        
+        .modal-description::before {
+            content: '"';
+            position: absolute;
+            left: -0.5rem;
+            top: -0.5rem;
+            font-size: 4rem;
+            color: #667eea;
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .download-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .download-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .project-card:hover::after {
+            opacity: 1;
+            animation: rotate-3d 2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav id="navbar" class="bg-white/70 backdrop-blur-xl shadow-2xl fixed w-full top-0 z-50 transition-all duration-500 border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24">
+                <div class="flex items-center group">
+                    <div class="relative">
+                        <span class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 pulse-animation bg-[length:200%_auto] animate-gradient">DN</span>
+                        <div class="absolute -inset-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500"></div>
+                    </div>
+                    <div class="ml-4 hidden lg:block">
+                        <div class="text-xs font-bold text-purple-600 tracking-widest">DIGITAL</div>
+                        <div class="text-xs font-bold text-gray-600 tracking-widest">MARKETER</div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="#home" class="nav-link relative px-5 py-2 text-gray-700 hover:text-purple-600 font-semibold group overflow-hidden">
+                        <span class="relative z-10">Home</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-lg"></div>
+                    </a>
+                    <a href="#about" class="nav-link relative px-5 py-2 text-gray-700 hover:text-purple-600 font-semibold group overflow-hidden">
+                        <span class="relative z-10">About</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-lg"></div>
+                    </a>
+                    <a href="#projects" class="nav-link relative px-5 py-2 text-gray-700 hover:text-purple-600 font-semibold group overflow-hidden">
+                        <span class="relative z-10">Projects</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-lg"></div>
+                    </a>
+                    <a href="#certificates" class="nav-link relative px-5 py-2 text-gray-700 hover:text-purple-600 font-semibold group overflow-hidden">
+                        <span class="relative z-10">Certificates</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-lg"></div>
+                    </a>
+                    <a href="#contact" class="relative px-6 py-3 ml-4 font-bold text-white overflow-hidden group rounded-full">
+                        <span class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 bg-[length:200%_auto] animate-gradient"></span>
+                        <span class="relative z-10 flex items-center gap-2">
+                            Contact
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="relative w-12 h-12 text-gray-700 hover:text-purple-600 transition-all duration-300 group">
+                        <div class="absolute inset-0 bg-purple-100 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                        <svg class="w-7 h-7 relative z-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+     
+        <div id="mobile-menu" class="hidden md:hidden bg-white/98 backdrop-blur-xl border-t shadow-2xl transform transition-all duration-300">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                <a href="#home" class="block px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-xl transition-all duration-300 font-semibold hover:translate-x-2 hover:text-purple-600">Home</a>
+                <a href="#about" class="block px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-xl transition-all duration-300 font-semibold hover:translate-x-2 hover:text-purple-600">About</a>
+                <a href="#projects" class="block px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-xl transition-all duration-300 font-semibold hover:translate-x-2 hover:text-purple-600">Projects</a>
+                <a href="#certificates" class="block px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-xl transition-all duration-300 font-semibold hover:translate-x-2 hover:text-purple-600">Certificates</a>
+                <a href="#contact" class="block px-6 py-4 text-white bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl transition-all duration-300 font-bold hover:shadow-lg hover:scale-105 text-center mt-4">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+
+ <section id="home" class="animated-gradient pt-48 pb-32 px-4 relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-purple-900 via-indigo-900 to-pink-900">
+    <!-- Enhanced Background: Multi-layer animated orbs with color-shifting -->
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-white to-blue-200 rounded-full filter blur-3xl morph-animation"></div>
+        <div class="absolute bottom-20 right-10 w-[500px] h-[500px] bg-gradient-to-tr from-purple-400 to-pink-400 rounded-full filter blur-3xl morph-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-gradient-to-r from-yellow-300 to-orange-300 rounded-full filter blur-3xl morph-animation" style="animation-delay: 4s;"></div>
+        <div class="absolute top-10 right-40 w-48 h-48 bg-gradient-to-b from-green-300 to-teal-300 rounded-full filter blur-2xl morph-animation-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-10 left-40 w-80 h-80 bg-gradient-to-t from-red-300 to-pink-300 rounded-full filter blur-3xl morph-animation" style="animation-delay: 3s;"></div>
+    </div>
+    
+    <!-- Floating Elements: More dynamic with varied sizes and rotations -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-40 right-20 text-white text-9xl font-black float-slow rotate-12" style="animation-duration: 20s;">📊</div>
+        <div class="absolute bottom-40 left-20 text-white text-8xl font-black float-slow" style="animation-delay: 1s; animation-duration: 18s;">📱</div>
+        <div class="absolute top-1/3 right-1/4 text-white text-7xl font-black float-slow scale-pulse" style="animation-delay: 2s;">✨</div>
+        <div class="absolute bottom-1/3 left-1/4 text-white text-6xl font-black float-slow rotate-6" style="animation-delay: 3s; animation-duration: 22s;">🚀</div>
+        <div class="absolute top-2/3 right-3/4 text-white text-8xl font-black float-slow bounce-gentle" style="animation-delay: 4s;">💡</div>
+    </div>
+    
+    <!-- Subtle Grid Overlay for Depth -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0 bg-grid-slate-700/[0.2] bg-center [mask-image:radial-gradient(ellipse_80%_80%_at_50%_-10%,transparent_0%,transparent_50%,black_100%)]"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto text-center text-white relative z-10">
+        <div class="fade-in-up">
+            <!-- Enhanced Welcome Badge with Glow -->
+            <div class="mb-8 inline-block">
+                <span class="text-xl md:text-2xl font-bold tracking-widest glassmorphism px-8 py-3 rounded-full relative overflow-hidden group">
+                    <span class="relative z-10">👋 Welcome to My Portfolio</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 to-pink-400 blur opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-0 group-hover:scale-100 origin-center"></div>
+                </span>
+            </div>
+            
+            <!-- Name: Gradient text, staggered animation, enhanced hover -->
+            <h1 class="text-7xl md:text-8xl lg:text-9xl font-black mb-8 leading-tight">
+                <span class="inline-block bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent hover:from-yellow-300 hover:via-orange-300 hover:to-red-300 transition-all duration-500 hover:scale-110 cursor-default text-shimmer animate-gradient-x">
+                    DHILAKSHA
+                </span>
+                <br/>
+                <span class="inline-block bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent hover:from-yellow-300 hover:via-orange-300 hover:to-red-300 transition-all duration-500 hover:scale-110 cursor-default text-shimmer animate-gradient-x" style="animation-delay: 0.5s;">
+                    NATARAJAN
+                </span>
+            </h1>
+            
+            <!-- Fixed Word Rotate: Now properly cycles with smooth fade transitions -->
+            <div class="mb-12 h-24 relative overflow-hidden">
+                <div class="word-rotate relative flex items-center justify-center h-full">
+                    <span class="word-item absolute text-3xl md:text-5xl font-bold text-yellow-300 drop-shadow-lg opacity-0 transform translateY(20px) transition-all duration-500 ease-in-out">Digital Marketer 🚀</span>
+                    <span class="word-item absolute text-3xl md:text-5xl font-bold text-green-300 drop-shadow-lg opacity-0 transform translateY(20px) transition-all duration-500 ease-in-out">SEO Expert 📈</span>
+                    <span class="word-item absolute text-3xl md:text-5xl font-bold text-blue-300 drop-shadow-lg opacity-0 transform translateY(20px) transition-all duration-500 ease-in-out">Content Strategist ✍️</span>
+                  
+                </div>
+            </div>
+            
+            <!-- Description: Enhanced with gradient highlights and subtle animation -->
+            <p class="text-2xl md:text-3xl mb-16 text-purple-100 font-light max-w-4xl mx-auto leading-relaxed animate-fade-in-up">
+                Transforming brands with <span class="font-bold bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">data-driven strategies</span> and <span class="font-bold bg-gradient-to-r from-pink-300 to-purple-300 bg-clip-text text-transparent">creative campaigns</span> that deliver measurable results. Let's craft your success story together! ✨
+            </p>
+            
+            <!-- CTA Buttons: More dynamic with ripple effect and icons -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center mb-12">
+                <a href="#projects" class="group relative bg-white text-purple-600 px-12 py-5 rounded-full font-bold text-xl hover:scale-110 transition-all duration-500 shadow-2xl overflow-hidden border-2 border-white/20 ripple-container">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        View Projects
+                        <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 text-white font-bold transition-opacity duration-500 z-20">
+                        Explore My Work! 🎯
+                    </span>
+                    <!-- Ripple Effect -->
+                    <div class="ripple"></div>
+                </a>
+                <a href="#contact" class="group glassmorphism text-white px-12 py-5 rounded-full font-bold text-xl hover:bg-white/30 hover:scale-110 transition-all duration-500 shadow-2xl relative overflow-hidden border border-white/20">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Resume
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                </a>
+            </div>
+            
+            <!-- Stats: Enhanced with icons, gradients, and counter animation (assumes JS for counters) -->
+            <div class="flex justify-center gap-8 mb-12 flex-wrap">
+                <div class="glassmorphism px-8 py-4 rounded-2xl hover:scale-110 transition-all duration-300 cursor-pointer relative overflow-hidden group">
+                    <div class="text-4xl font-black text-yellow-300 mb-1">📈</div>
+                    <div class="text-4xl font-black counter" data-target="5">0</div>
+                    <div class="text-sm text-purple-200">Years Exp.</div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="glassmorphism px-8 py-4 rounded-2xl hover:scale-110 transition-all duration-300 cursor-pointer relative overflow-hidden group">
+                    <div class="text-4xl font-black text-green-300 mb-1">🎯</div>
+                    <div class="text-4xl font-black counter" data-target="50">0</div>
+                    <div class="text-sm text-purple-200">Projects</div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="glassmorphism px-8 py-4 rounded-2xl hover:scale-110 transition-all duration-300 cursor-pointer relative overflow-hidden group">
+                    <div class="text-4xl font-black text-pink-300 mb-1">📊</div>
+                    <div class="text-4xl font-black counter" data-target="300">0</div>
+                    <div class="text-sm text-purple-200">Avg. ROI %</div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Enhanced Scroll Indicator: Multi-arrow with glow -->
+        <div class="mt-16 animate-bounce">
+            <a href="#about" class="inline-block p-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300">
+                <div class="flex flex-col items-center gap-2">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                    <div class="w-1 h-8 bg-gradient-to-b from-white to-transparent animate-pulse"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Additional CSS for new enhancements (add to your global styles) */
+@keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+}
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 1s ease-out forwards; }
+.morph-animation-slow { animation-duration: 30s; }
+.scale-pulse { animation: scale-pulse 2s ease-in-out infinite; }
+@keyframes scale-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.bounce-gentle { animation: bounce 3s ease-in-out infinite; }
+.rotate-12 { transform: rotate(12deg); }
+.rotate-6 { transform: rotate(-6deg); }
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+.ripple-container {
+    position: relative;
+    overflow: hidden;
+}
+.ripple-container:active .ripple {
+    animation: ripple-animation 0.6s linear;
+}
+/* Fixed Word Rotation CSS */
+.word-rotate {
+    height: 100%;
+}
+.word-item:nth-child(1) { animation: rotateWord 6s infinite 0s; }
+.word-item:nth-child(2) { animation: rotateWord 6s infinite 1.2s; }
+.word-item:nth-child(3) { animation: rotateWord 6s infinite 2.4s; }
+.word-item:nth-child(4) { animation: rotateWord 6s infinite 3.6s; }
+.word-item:nth-child(5) { animation: rotateWord 6s infinite 4.8s; }
+@keyframes rotateWord {
+    0% { opacity: 0; transform: translateY(20px); }
+    16.67% { opacity: 1; transform: translateY(0); }
+    33.33% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 0; transform: translateY(20px); }
+}
+/* Assume existing classes like animated-gradient, morph-animation, etc., are defined */
+</style>
+
+<script>
+/* Counter JS for animate counters */
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const increment = target / 100;
+        let current = 0;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.floor(current);
+            }
+        }, 20);
+    });
+
+    // Ripple effect for buttons
+    const rippleContainers = document.querySelectorAll('.ripple-container');
+    rippleContainers.forEach(container => {
+        container.addEventListener('click', function (e) {
+            const ripple = this.querySelector('.ripple');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.remove('animate-ripple'); // Reset if needed
+            void ripple.offsetWidth; // Trigger reflow
+            ripple.style.animation = 'none'; // Reset animation
+            ripple.offsetHeight; // Trigger reflow
+            ripple.style.animation = 'ripple-animation 0.6s linear'; // Restart
+        });
+    });
+});
+</script>
+
+   
+    <section id="about" class="py-32 px-4 bg-gradient-to-b from-white via-purple-50 to-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl morph-animation"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-pink-500 rounded-full filter blur-3xl morph-animation" style="animation-delay: 3s;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-6xl md:text-7xl font-black mb-6 text-gray-800 slide-up">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 gradient-shift">
+                        About Me
+                    </span>
+                </h2>
+                <div class="w-32 h-2 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+               <div class="slide-in-left space-y-6">
+    <div class="relative">
+        <div class="absolute -left-4 top-0 text-8xl text-purple-200 font-black opacity-30"></div>
+        <p class="text-xl text-gray-700 leading-relaxed relative z-10">
+            Performance-driven <span class="font-bold text-purple-600">Digital Marketer</span> obsessed with generating 
+            <span class="font-bold text-purple-600">high-quality leads</span> that convert into real revenue. 
+            With <span class="font-bold text-purple-600">1 year of hands-on experience</span> and 
+            <span class="font-bold text-purple-600">5+ end-to-end projects</span>, I design and execute strategies that go beyond dashboards and deliver measurable business growth.
+        </p>
+    </div>
+
+    <p class="text-xl text-gray-700 leading-relaxed">
+        From <span class="font-bold text-purple-600">SEO</span>, 
+        <span class="font-bold text-purple-600">PPC advertising</span>, and 
+        <span class="font-bold text-purple-600">social media growth</span> to 
+        <span class="font-bold text-purple-600">brand positioning</span>, I turn data into decisions and ideas into impact. 
+        I strongly believe marketing should be <span class="font-bold text-green-600">measurable</span>, 
+        <span class="font-bold text-blue-600">scalable</span>, and 
+        <span class="font-bold text-purple-600">conversion-focused</span>.
+    </p>
+
+    <p class="text-xl text-gray-700 leading-relaxed">
+        As a <span class="font-bold text-purple-600">voice ads specialist</span>, I craft high-impact audio campaigns that 
+        capture attention, build trust, and drive audiences to take action — turning brand messages into results.
+    </p>
+
+    <div class="flex gap-4 pt-4">
+        <div class="w-3 h-3 bg-purple-600 rounded-full animate-bounce"></div>
+        <div class="w-3 h-3 bg-pink-600 rounded-full animate-bounce" style="animation-delay: 0.1s;"></div>
+        <div class="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+    </div>
+</div>
+
+                
+                <div class="grid grid-cols-2 gap-6 slide-in-right">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-700 p-8 rounded-3xl shadow-2xl text-center transform hover:scale-110 hover:-rotate-3 transition-all duration-500 stat-counter cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <div class="text-6xl font-black text-white mb-3 relative z-10">1+</div>
+                        <div class="text-purple-100 font-semibold relative z-10">Years Experience</div>
+                        <div class="absolute top-2 right-2 text-4xl opacity-20">💼</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500 to-pink-700 p-8 rounded-3xl shadow-2xl text-center transform hover:scale-110 hover:rotate-3 transition-all duration-500 stat-counter cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <div class="text-6xl font-black text-white mb-3 relative z-10">10+</div>
+                        <div class="text-pink-100 font-semibold relative z-10">Projects Completed</div>
+                        <div class="absolute top-2 right-2 text-4xl opacity-20">🚀</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-700 p-8 rounded-3xl shadow-2xl text-center transform hover:scale-110 hover:-rotate-3 transition-all duration-500 stat-counter cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <div class="text-6xl font-black text-white mb-3 relative z-10">7+</div>
+                        <div class="text-blue-100 font-semibold relative z-10">Happy Clients</div>
+                        <div class="absolute top-2 right-2 text-4xl opacity-20">😊</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-500 to-indigo-700 p-8 rounded-3xl shadow-2xl text-center transform hover:scale-110 hover:rotate-3 transition-all duration-500 stat-counter cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <div class="text-6xl font-black text-white mb-3 relative z-10">5+</div>
+                        <div class="text-indigo-100 font-semibold relative z-10">Certifications</div>
+                        <div class="absolute top-2 right-2 text-4xl opacity-20">🏆</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="py-32 px-4 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle, #667eea 1px, transparent 1px); background-size: 50px 50px;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-6xl md:text-7xl font-black mb-6 text-gray-800">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 gradient-shift">
+                        Digital Marketing Toolkit
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Mastering the art of digital marketing across multiple platforms and strategies</p>
+                <div class="w-32 h-2 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="skill-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-purple-200">
+               <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🔍</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Screaming Frog</h3>
+                 <p class="text-sm text-gray-600 mt-2">On-Page & Keyword Optimization</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-pink-200">
+           <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">📱</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">SEMrush</h3>
+                   <p class="text-sm text-gray-600 mt-2">Social Platform Management</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-blue-200">
+            <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">✍️</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Ahrefs</h3>
+                 <p class="text-sm text-gray-600 mt-2">SEO-Friendly Content Creation</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-green-200">
+<div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">📧</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Moz</h3>
+               <p class="text-sm text-gray-600 mt-2">Email Campaign Setup & Testing</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-yellow-200">
+                <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">📊</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Google Analytics 4 (GA4)</h3>
+                 <p class="text-sm text-gray-600 mt-2">Traffic & Search Performance Tracking</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-indigo-200">
+                  <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">📈</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Google Search console</h3>
+           <p class="text-sm text-gray-600 mt-2">Basic Paid Ads & Reporting</p>
+
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-red-200">
+                   <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎯</div>
+
+                    <h3 class="font-black text-gray-800 text-xl">Google Tag Manager</h3>
+                 <p class="text-sm text-gray-600 mt-2">Collaboration & Campaign Support</p>
+
+                </div>
+                <div class="skill-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-orange-200">
+        <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎨</div>
+
+                    <h3 class="font-black text-gray-800 text-xl"> Google My Business </h3>
+                   <p class="text-sm text-gray-600 mt-2">Visual & Brand Consistency </p>
+
+                </div>
+                   <div class="skill-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-orange-200">
+        <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎨</div>
+
+                    <h3 class="font-black text-gray-800 text-xl"> Meta Business Suite </h3>
+                   <p class="text-sm text-gray-600 mt-2">Visual & Brand Consistency </p>
+
+                </div>
+                   <div class="skill-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-orange-200">
+        <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎨</div>
+
+                    <h3 class="font-black text-gray-800 text-xl"> Canva </h3>
+                   <p class="text-sm text-gray-600 mt-2">Visual & Brand Consistency </p>
+
+                </div>
+                   <div class="skill-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-orange-200">
+        <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎨</div>
+
+                    <h3 class="font-black text-gray-800 text-xl"> Mailchimp </h3>
+                   <p class="text-sm text-gray-600 mt-2">Visual & Brand Consistency </p>
+
+                </div>
+                   <div class="skill-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-3xl text-center shadow-xl hover-wiggle border-2 border-orange-200">
+        <div class="text-6xl mb-4 inline-block transform hover:rotate-12 transition-transform">🎨</div>
+
+                    <h3 class="font-black text-gray-800 text-xl"> Google Ads </h3>
+                   <p class="text-sm text-gray-600 mt-2">Visual & Brand Consistency </p>
+
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+  
+    <section id="projects" class="py-32 px-4 bg-gradient-to-b from-purple-50 via-white to-purple-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 right-20 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl morph-animation"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-pink-500 rounded-full filter blur-3xl morph-animation" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-6xl md:text-7xl font-black mb-6 text-gray-800">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 gradient-shift">
+                        Skills Arsenal
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Delivering exceptional results through strategic campaigns and innovative solutions</p>
+                <div class="w-32 h-2 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+               
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-purple-400 via-purple-500 to-pink-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">🛍️</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-xs font-bold">E-commerce</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-purple-600 transition-colors">SEO</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Increased organic traffic by 250% and revenue by 180% through comprehensive SEO strategy and conversion optimization.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">SEO</span>
+                            <span class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Analytics</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                        
+                            <div class="text-3xl animate-bounce">📈</div>
+                        </div>
+                    </div>
+                </div>
+
+             
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-blue-400 via-blue-500 to-cyan-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700" style="animation-delay: 0.5s;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">📱</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-xs font-bold">Social</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-blue-600 transition-colors">SMM</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Generated 50K+ engaged followers and 2M+ impressions in 6 months across multiple social platforms.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Social Media</span>
+                            <span class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Content</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                           
+                            <div class="text-3xl animate-bounce">🚀</div>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-green-400 via-green-500 to-emerald-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700" style="animation-delay: 1s;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">📧</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-green-100 text-green-600 px-4 py-1 rounded-full text-xs font-bold">Email</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-green-600 transition-colors">Content Marketing</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Implemented automated email sequences achieving 45% open rate and 12% conversion rate with personalization.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Email</span>
+                            <span class="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Automation</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                         
+                            <div class="text-3xl animate-bounce">💚</div>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-orange-400 via-orange-500 to-red-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700" style="animation-delay: 1.5s;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">💰</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-xs font-bold">PPC</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-orange-600 transition-colors">PPC </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Reduced cost-per-click by 40% while increasing conversions by 85% through strategic bid optimization.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">PPC</span>
+                            <span class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Google Ads</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          
+                            <div class="text-3xl animate-bounce">🎯</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-indigo-400 via-indigo-500 to-purple-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700" style="animation-delay: 2s;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">✍️</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-indigo-100 text-indigo-600 px-4 py-1 rounded-full text-xs font-bold">Content</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-indigo-600 transition-colors">Whatsapp Marketing</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Developed content strategy that increased blog traffic by 400% and lead generation by 200% organically.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-indigo-500 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Content</span>
+                            <span class="bg-gradient-to-r from-indigo-500 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Strategy</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          
+
+                            <div class="text-3xl animate-bounce">📝</div>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-3d project-card group">
+                    <div class="h-64 bg-gradient-to-br from-pink-400 via-pink-500 to-rose-500 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-white group-hover:scale-110 transition-transform duration-700" style="animation-delay: 2.5s;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-8xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">🎨</div>
+                        </div>
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute top-4 right-4 bg-pink-100 text-pink-600 px-4 py-1 rounded-full text-xs font-bold">Branding</div>
+                        <h3 class="text-2xl font-black mb-4 text-gray-800 group-hover:text-pink-600 transition-colors">Brand Strategy </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Multi-channel campaign that increased brand recognition by 320% in target demographics with viral content</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gradient-to-r from-pink-500 to-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Branding</span>
+                            <span class="bg-gradient-to-r from-pink-500 to-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg hover:scale-110 transition-transform">Multi Channel</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                        
+                            <div class="text-3xl animate-bounce">✨</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="certificates" class="py-32 px-4 bg-gradient-to-b from-white via-purple-50 to-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle, #667eea 2px, transparent 2px); background-size: 60px 60px;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-20">
+            <h2 class="text-6xl md:text-7xl font-black mb-6 text-gray-800">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 gradient-shift">
+                    Certifications
+                </span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Continuously learning and staying ahead in the digital marketing landscape
+            </p>
+            <div class="w-32 h-2 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full mt-6"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- 1 -->
+            <a href="https://drive.google.com/file/d/1utXo8NPucl4RDmtQdrgWjWne76LbNGoO/view?usp=sharing"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-purple-600 transition-colors">Digital Marketing Intern Certificate</h3>
+                <p class="text-purple-600 font-bold mb-2 text-lg">Bluekode Solutions</p>
+                <p class="text-gray-500 font-medium">2023</p>
+                <div class="mt-6 h-2 bg-purple-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+            <!-- 2 -->
+            <a href="https://drive.google.com/file/d/1Qgy0r55JjFoHINjkICxbz4REcI8a_LB9/view?usp=sharing"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-purple-600 transition-colors">Digital Marketing</h3>
+                <p class="text-purple-600 font-bold mb-2 text-lg">Bluekode Academy</p>
+                <p class="text-gray-500 font-medium">2023</p>
+                <div class="mt-6 h-2 bg-purple-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+            <!-- 3 -->
+            <a href="https://drive.google.com/file/d/1YnmnqYgc4vIyP9LOuPBVh-hhazLArDaY/view?usp=sharing"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-blue-600 transition-colors">SEO</h3>
+                <p class="text-blue-600 font-bold mb-2 text-lg">Hubspot Academy</p>
+                <p class="text-gray-500 font-medium">2023</p>
+                <div class="mt-6 h-2 bg-blue-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+            <!-- 4 -->
+            <a href="#"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-pink-600 transition-colors">Social Media Marketing (SMM)</h3>
+                <p class="text-pink-600 font-bold mb-2 text-lg">Hubspot Academy</p>
+                <p class="text-gray-500 font-medium">2023</p>
+                <div class="mt-6 h-2 bg-pink-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-pink-500 to-rose-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+            <!-- 5 -->
+            <a href="#"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-green-600 transition-colors">Google Analytics</h3>
+                <p class="text-green-600 font-bold mb-2 text-lg">Great Learning</p>
+                <p class="text-gray-500 font-medium">2023</p>
+                <div class="mt-6 h-2 bg-green-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-green-500 to-emerald-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+            <!-- 6 -->
+            <a href="#"
+               target="_blank" rel="noopener noreferrer"
+               class="certificate-card bg-white border-2 border-purple-200 rounded-3xl p-10 shadow-xl group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block">
+                <div class="relative mb-6">
+                    <div class="text-7xl hover-wiggle inline-block transform group-hover:scale-125 transition-transform duration-300">🏆</div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:scale-125 transition-transform">✓</div>
+                </div>
+                <h3 class="font-black text-2xl mb-4 text-gray-800 group-hover:text-orange-600 transition-colors">Google Ads Certifications</h3>
+                <p class="text-orange-600 font-bold mb-2 text-lg">Google</p>
+                <p class="text-gray-500 font-medium">2022</p>
+                <div class="mt-6 h-2 bg-orange-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-orange-500 to-red-500 w-full transform origin-left group-hover:scale-x-110 transition-transform duration-700"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Certificate Modals -->
+    <div id="certificate-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-transparent shadow-none max-w-6xl w-full mx-4 transform scale-95 opacity-0 transition-all duration-300">
+            <div class="relative">
+                <button class="close-modal absolute top-6 right-6 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-2xl hover:bg-white/30 transition-all duration-300 z-10">
+                    ×
+                </button>
+                <img src="" alt="Certificate Image" class="certificate-modal-image w-full h-auto max-h-[90vh] object-contain rounded-xl shadow-2xl" style="object-position: center;">
+                <div class="certificate-placeholder text-8xl opacity-20 text-center py-20">📄</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-4 bg-gradient-to-b from-purple-50 via-white to-purple-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-500 rounded-full filter blur-3xl morph-animation"></div>
+            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-pink-500 rounded-full filter blur-3xl morph-animation" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-6xl md:text-7xl font-black mb-6 text-gray-800">
+
+
+
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 gradient-shift">
+                        Let's Connect
+                    </span>
+
+
+
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Have a project in mind? Let's work together to bring your vision to life!</p>
+                <div class="w-32 h-2 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div class="slide-in-left space-y-8">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 card-3d">
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg pulse-animation">
+                                📧
+                            </div>
+                            <div>
+                                <h3 class="font-black text-2xl text-gray-800">Email</h3>
+                                <p class="text-gray-600">Drop me a message</p>
+                            </div>
+                        </div>
+                        <a href="mailto:dhilakshanatarajan@gmail.com" class="text-purple-600 font-bold text-lg hover:text-pink-600 transition-colors">dhilakshanatarajan@gmail.com</a>
+                    </div>
+                    
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 card-3d">
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg pulse-animation" style="animation-delay: 0.2s;">
+                                📱
+                            </div>
+                            <div>
+                                <h3 class="font-black text-2xl text-gray-800">Phone</h3>
+                                <p class="text-gray-600">Give me a call</p>
+                            </div>
+                        </div>
+                        <a href="tel:+919876543210" class="text-blue-600 font-bold text-lg hover:text-cyan-600 transition-colors">+91 98765 43210</a>
+                    </div>
+                    
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 card-3d">
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg pulse-animation" style="animation-delay: 0.4s;">
+                                🌐
+                            </div>
+                            <div>
+                                <h3 class="font-black text-2xl text-gray-800">Social Media</h3>
+                                <p class="text-gray-600">Let's connect online</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 flex-wrap">
+                            <a href="#" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                            </a>
+                            <a href="#" class="bg-gradient-to-r from-blue-400 to-cyan-500 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                            </a>
+                            <a href="#" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="#" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-in-right">
+                    <form class="bg-white rounded-3xl p-10 shadow-2xl space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-3 text-lg">Your Name</label>
+                            <input type="text" class="w-full px-6 py-4 border-2 border-purple-200 rounded-2xl focus:border-purple-500 focus:outline-none transition-colors text-lg" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-3 text-lg">Email Address</label>
+                            <input type="email" class="w-full px-6 py-4 border-2 border-purple-200 rounded-2xl focus:border-purple-500 focus:outline-none transition-colors text-lg" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-3 text-lg">Subject</label>
+                            <input type="text" class="w-full px-6 py-4 border-2 border-purple-200 rounded-2xl focus:border-purple-500 focus:outline-none transition-colors text-lg" placeholder="Project Inquiry">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-3 text-lg">Message</label>
+                            <textarea rows="6" class="w-full px-6 py-4 border-2 border-purple-200 rounded-2xl focus:border-purple-500 focus:outline-none transition-colors text-lg resize-none" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full relative bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 bg-[length:200%_auto] text-white px-8 py-5 rounded-2xl font-bold text-xl hover:shadow-2xl transition-all duration-300 overflow-hidden group animate-gradient">
+                            <span class="relative z-10 flex items-center justify-center gap-3">
+                                Send Message
+                                <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 text-white py-16 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl morph-animation"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-pink-500 rounded-full filter blur-3xl morph-animation" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <h3 class="text-4xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Dhilaksha Natarajan</h3>
+                    <p class="text-purple-200 mb-6 text-lg leading-relaxed">Transforming brands through innovative digital marketing strategies. Let's create something amazing together!</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-purple-500 transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-400 transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-black text-xl mb-6 text-purple-300">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-purple-200 hover:text-white transition-colors hover:translate-x-2 inline-block">Home</a></li>
+                        <li><a href="#about" class="text-purple-200 hover:text-white transition-colors hover:translate-x-2 inline-block">About</a></li>
+                        <li><a href="#projects" class="text-purple-200 hover:text-white transition-colors hover:translate-x-2 inline-block">Projects</a></li>
+                        <li><a href="#certificates" class="text-purple-200 hover:text-white transition-colors hover:translate-x-2 inline-block">Certificates</a></li>
+                        <li><a href="#contact" class="text-purple-200 hover:text-white transition-colors hover:translate-x-2 inline-block">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-black text-xl mb-6 text-purple-300">Services</h4>
+                    <ul class="space-y-3">
+                        <li class="text-purple-200">SEO Optimization</li>
+                        <li class="text-purple-200">Social Media Marketing</li>
+                        <li class="text-purple-200">Content Strategy</li>
+                        <li class="text-purple-200">PPC Campaigns</li>
+                        <li class="text-purple-200">Email Marketing</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-purple-700/50 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-purple-200 text-center md:text-left">© 2024 Dhilaksha Natarajan. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-purple-200 hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-purple-200 hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+     
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+       
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+       
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-2xl');
+            } else {
+                navbar.classList.remove('shadow-2xl');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+  
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+        
+       
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+       
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                contactForm.reset();
+            });
+        }
+        
+    
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.float-slow');
+            parallaxElements.forEach((el, index) => {
+                const speed = 0.5 + (index * 0.1);
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+        
+       
+        const animateCounter = (element, target, duration = 2000) => {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.dataset.suffix || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+                }
+            }, 16);
+        };
+        
+     
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    const target = parseInt(entry.target.textContent);
+                    entry.target.dataset.animated = 'true';
+                    animateCounter(entry.target, target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stat-counter .text-6xl').forEach(counter => {
+            statObserver.observe(counter);
+        });
+        
+       
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Add typing effect to hero subtitle
+        const words = ['Digital Marketer 🚀', 'SEO Expert 📈', 'Content Strategist ✍️'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseTime = 2000;
+        
+        // Certificate card click animation
+        document.querySelectorAll('.certificate-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+        
+     
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const skillName = card.querySelector('h3').textContent;
+                console.log(`Skill clicked: ${skillName}`);
+            });
+        });
+        
+       
+        const createScrollIndicator = () => {
+            const indicator = document.createElement('div');
+            indicator.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 4px;
+                background: linear-gradient(to right, #667eea, #764ba2, #f093fb);
+                z-index: 9999;
+                transition: width 0.1s ease;
+            `;
+            document.body.appendChild(indicator);
+            
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                indicator.style.width = scrolled + '%';
+            });
+        };
+        
+        createScrollIndicator();
+        
+        // Add active state to navigation links
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-purple-600');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-purple-600');
+                }
+            });
+        });
+        
+
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+    
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        window.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'gradient 3s ease infinite';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                    alert('🎉 You found the secret! You are a true digital explorer!');
+                }, 100);
+            }
+        });
+        
+      
+        const createCursorTrail = () => {
+            let dots = [];
+            const maxDots = 10;
+            
+
+
+            document.addEventListener('mousemove', (e) => {
+                const dot = document.createElement('div');
+                dot.style.cssText = `
+                    position: fixed;
+                    width: 8px;
+                    height: 8px;
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    left: ${e.clientX - 4}px;
+                    top: ${e.clientY - 4}px;
+                    opacity: 0.6;
+                    transition: opacity 0.5s ease;
+                `;
+                
+
+
+                document.body.appendChild(dot);
+                dots.push(dot);
+                
+                if (dots.length > maxDots) {
+                    const oldDot = dots.shift();
+                    oldDot.style.opacity = '0';
+                    setTimeout(() => oldDot.remove(), 500);
+                }
+                
+                setTimeout(() => {
+                    dot.style.opacity = '0';
+
+                }, 300 );
+            });
+        };
+     
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+        
+
+        
+        document.querySelectorAll('button, .skill-card').forEach(element => {
+            element.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    left: ${x}px;
+                    top: ${y}px;
+                    pointer-events: none;
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s ease-out;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+        console.log('%c👋 Hello Developer!', 'font-size: 20px; font-weight: bold; color: #667eea;');
+        console.log('%cLooking for a digital marketer who can code too? Let\'s talk!', 'font-size: 14px; color: #764ba2;');
+        console.log('%c📧 dhilaksha@example.com', 'font-size: 14px; color: #f093fb;');
+        
+        
+        const certificateModal = document.getElementById('certificate-modal');
+        const modalContent = document.querySelector('.modal-content');
+        const closeModalBtn = document.querySelector('.close-modal');
+        
+       
+        const certificateData = {
+            'modal-1': {
+                imageUrl: 'https://drive.google.com/file/d/1utXo8NPucl4RDmtQdrgWjWne76LbNGoO/view?usp=sharing' 
+            },
+            'modal-2': {
+                imageUrl: 'https://drive.google.com/file/d/1Qgy0r55JjFoHINjkICxbz4REcI8a_LB9/view?usp=sharing' 
+            },
+            'modal-3': {
+                imageUrl: 'https://drive.google.com/file/d/1YnmnqYgc4vIyP9LOuPBVh-hhazLArDaY/view?usp=sharing' 
+            },
+            'modal-4': {
+                imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60'
+            },
+            'modal-5': {
+                imageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&auto=format&fit=crop&q=60' 
+            }
+        };
+        
+        
+        function openModal(modalId) {
+            const data = certificateData[modalId];
+            if (!data) return;
+            
+            
+            const modalImage = document.querySelector('.certificate-modal-image');
+            const placeholder = document.querySelector('.certificate-placeholder');
+            
+            if (data.imageUrl) {
+                modalImage.src = data.imageUrl;
+                modalImage.style.opacity = '1';
+                placeholder.style.opacity = '0';
+            } else {
+                modalImage.style.opacity = '0';
+                placeholder.style.opacity = '1';
+            }
+            
+            
+            certificateModal.classList.remove('opacity-0', 'pointer-events-none');
+            certificateModal.classList.add('opacity-100', 'pointer-events-auto');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100', 'modal-open');
+            }, 10);
+        }
+        
+        
+        function closeModal() {
+            modalContent.classList.remove('modal-open');
+            modalContent.classList.add('modal-close');
+            
+            setTimeout(() => {
+                certificateModal.classList.remove('opacity-100', 'pointer-events-auto');
+                certificateModal.classList.add('opacity-0', 'pointer-events-none');
+                
+                modalContent.classList.remove('scale-100', 'opacity-100', 'modal-close');
+                modalContent.classList.add('scale-95', 'opacity-0');
+            }, 300);
+        }
+        
+       
+        document.querySelectorAll('.certificate-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const modalId = card.getAttribute('data-modal');
+                if (modalId) {
+                    openModal(modalId);
+                }
+            });
+            
+           
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            
+            card.addEventListener('mouseup', () => {
+                card.style.transform = '';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+        
+      
+
+        certificateModal.addEventListener('click', (e) => {
+            if (e.target === certificateModal) {
+                closeModal();
+            }
+        });
+        
+      
+        closeModalBtn.addEventListener('click', closeModal);
+
+
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !certificateModal.classList.contains('opacity-0')) {
+                closeModal();
+            }
+        });
+        
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const activeElement = document.activeElement;
+                if (activeElement.classList.contains('certificate-card')) {
+                    const modalId = activeElement.getAttribute('data-modal');
+                    if (modalId) {
+                        openModal(modalId);
+                    }
+                }
+            }
+        });
+
+
+        certificateModal.addEventListener('transitionend', () => {
+            if (!certificateModal.classList.contains('opacity-0')) {
+                closeModalBtn.focus();
+            }
+        });
+    </script>
+</body>
+</html>
